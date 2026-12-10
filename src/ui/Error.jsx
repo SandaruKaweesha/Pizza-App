@@ -1,12 +1,16 @@
 import { useNavigate } from 'react-router-dom';
+import { useRouteError } from 'react-router-dom';
 
 function NotFound() {
   const navigate = useNavigate();
+  const error= useRouteError();
 
   return (
     <div>
       <h1>Something went wrong 😢</h1>
-      <p>%MESSAGE%</p>
+      <p>{error.data || error.message}</p>
+      
+      {/* Use the navigate function to go back */}
       <button onClick={() => navigate(-1)}>&larr; Go back</button>
     </div>
   );
