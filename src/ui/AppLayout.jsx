@@ -5,7 +5,7 @@ import { Outlet } from "react-router-dom";
 function AppLayout() {
   return (
     <>
-      <Header />; 
+      <Header />
       <main>
         {/* Content of the body */}
         <Outlet />
