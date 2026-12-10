@@ -4,7 +4,8 @@ import MenuItem from "./MenuItem";
 
 function Menu() {
   const menu = useLoaderData(); 
-  console.log(menu); 
+  const isLoading= navigation.state === "loading";
+
   return <ul>
     {menu.map((pizza) => (
       <MenuItem key={pizza.id} pizza={pizza} />
