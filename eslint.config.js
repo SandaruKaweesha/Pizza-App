@@ -6,19 +6,36 @@ import react from "eslint-plugin-react";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
+  // Ignore generated files
   globalIgnores(["dist"]),
+
   {
     files: ["**/*.{js,jsx}"],
+
+    // Recommended configurations
     extends: [
       js.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
+
+    // Register plugins
+    plugins: {
+      react,
+    },
+
+    // Language settings
     languageOptions: {
       globals: globals.browser,
-      parserOptions: { ecmaFeatures: { jsx: true } },
+
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true,
+        },
+      },
     },
-    
+
+    // Custom ESLint rules
     rules: {
       // JavaScript rules
       "no-unused-vars": [

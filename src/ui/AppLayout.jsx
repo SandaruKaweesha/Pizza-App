@@ -10,7 +10,7 @@ const navigation =useNavigation();
 const isLoading= navigation.state === "loading";
 
   return (
-    <div className="layout">
+    <div className="layout">    
         {isLoading && <Loader/>}
       <Header />
       <main>

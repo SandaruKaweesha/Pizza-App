@@ -1,4 +1,8 @@
 import { useState } from "react";
+import { Form, redirect } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useActionData } from "react-router-dom";
+import { createOrder } from "../../services/apiRestaurant";
 
 // https://uibakery.io/regex-library/phone-number
 const isValidPhone = (str) =>
@@ -31,14 +35,24 @@ const fakeCart = [
 ];
 
 function CreateOrder() {
+
+  const navigate = useNavigate();
+  const isSubmitting = navigate.state==="submitting";
+
+  const formErrors = useActionData();
+
   // const [withPriority, setWithPriority] = useState(false);
   const cart = fakeCart;
+
+
+
 
   return (
     <div>
       <h2>Ready to order? Let's go!</h2>
 
-      <form>
+      {/* <Form method="POST" action="/order/new"> */}
+      <Form method="POST" action="/order/new">
         <div>
           <label>First Name</label>
           <input type="text" name="customer" required />
@@ -48,7 +62,8 @@ function CreateOrder() {
           <label>Phone number</label>
           <div>
             <input type="tel" name="phone" required />
-          </div>
+          </div> 
+          {formErrors?.phone && <p>{formErrors.phone}</p>}
         </div>
 
         <div>
@@ -70,11 +85,35 @@ function CreateOrder() {
         </div>
 
         <div>
-          <button>Order now</button>
+          <input type="hidden" name='cart' value={JSON.stringify(cart)} />
+          <button disabled={isSubmitting}>{isSubmitting ? "Placing order..." : "Order now"}</button>
         </div>
-      </form>
+      </Form>
     </div>
   );
+}
+
+export async function action({request}) {
+  const formData= await request.formData();
+  const data = Object.fromEntries(formData);
+  const  order={
+    ...data,
+    cart: JSON.parse(data.cart),
+    priority: data.priority === "on",
+  }
+  
+  // In here we have done the error handling 
+  const errors ={}
+  if(!isValidPhone(order.phone)) errors.phone = "Please give us a valid phone number";
+  
+  if(Object.keys(errors).length>0) {
+    return errors; 
+  }
+  
+
+  // if everything is fine then we can create the order and redirect to the order page
+  const newOrder =await createOrder(order)
+  return redirect(`/order/${order.id}`);
 }
 
 export default CreateOrder;
