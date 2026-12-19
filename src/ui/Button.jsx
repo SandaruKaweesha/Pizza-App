@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-function Button({ children, disabled, to, type }) {
+function Button({ children, disabled, to, type, onClick }) {
   const base =
     "focus:outline:none  text-sm inline-block rounded-full bg-yellow-500 px-4 py-3 font-semibold tracking-wide text-stone-800 uppercase transition-colors duration-300 hover:bg-amber-300 focus:bg-yellow-300 focus:ring focus:ring-yellow-300 focus:ring-offset-2 active:bg-amber-700 disabled:cursor-not-allowed ";
 
@@ -16,6 +16,14 @@ function Button({ children, disabled, to, type }) {
       <Link className={style[type]} to={to}>
         {children}
       </Link>
+    );
+  }
+
+  if (onClick) {
+    return (
+      <button onClick={onClick} disabled={disabled} className={style[type]}>
+        {children}
+      </button>
     );
   }
 

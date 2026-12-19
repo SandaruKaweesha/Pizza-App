@@ -1,18 +1,18 @@
 import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
-  //   cart: [],
+  cart: [],
   //   totalPrice: 0,
   //   numberOfItems: 0,
 
-  cart: [
-    {
-      pizzaId: 1,
-      name: "Pizza",
-      unitPrice: 10,
-      quantity: 1,
-      totalPrice: 20,
-    },
-  ],
+  //   cart: [
+  //     {
+  //       pizzaId: 1,
+  //       name: "Pizza",
+  //       unitPrice: 10,
+  //       quantity: 1,
+  //       totalPrice: 20,
+  //     },
+  //   ],
 };
 
 const cartSlice = createSlice({
@@ -53,3 +53,11 @@ export const {
 } = cartSlice.actions;
 
 export default cartSlice.reducer;
+
+export const getTotalCartQuantity = (state) =>
+  state.cart.cart.reduce((sum, item) => sum + item.quantity, 0);
+
+export const getTotalCartPrice = (state) =>
+  state.cart.cart.reduce((sum, item) => sum + item.totalPrice, 0);
+
+// Reselect
