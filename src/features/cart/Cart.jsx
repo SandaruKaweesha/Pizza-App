@@ -3,6 +3,9 @@ import LinkButton from "../../ui/LinkButton";
 import Button from "../../ui/Button";
 import CartItem from "./CartItem";
 import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { clearCart, getCart } from "./cartSlice";
+import EmptyCart from "./EmptyCart";
 
 const fakeCart = [
   {
@@ -29,8 +32,13 @@ const fakeCart = [
 ];
 
 function Cart() {
-  const cart = fakeCart;
   const username = useSelector((state) => state.user.username);
+  const cart = useSelector(getCart);
+  const dispatch = useDispatch();
+
+  if (!cart.length) {
+    return <EmptyCart />;
+  }
 
   return (
     <div className="px-4 py-3">
@@ -40,7 +48,7 @@ function Cart() {
 
       <ul className="mt-3 divide-y divide-stone-200 border-b">
         {cart.map((itme) => (
-          <CartItem item={itme} key={itme.key} />
+          <CartItem item={itme} key={itme.id} />
         ))}
       </ul>
 
@@ -49,7 +57,9 @@ function Cart() {
           Order pizzas
         </Button>
 
-        <Button type="secondary">Clear Cart</Button>
+        <Button type="secondary" onClick={() => dispatch(clearCart())}>
+          Clear Cart
+        </Button>
       </div>
     </div>
   );

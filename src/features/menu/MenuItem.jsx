@@ -1,12 +1,17 @@
 import Button from "../../ui/Button";
 import { formatCurrency } from "../../utils/helpers";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../cart/cartSlice.js";
+import DeleteItem from "../cart/DeleteItem.jsx";
+import { getCurrentQuantityById } from "../cart/cartSlice.js";
 
 function MenuItem({ pizza }) {
+  const dispatch = useDispatch();
   const { id, name, unitPrice, ingredients, soldOut, imageUrl } = pizza;
 
-  const dispatch = useDispatch();
+  const currentQunatity = useSelector(getCurrentQuantityById(id));
+
+  const isInCart = currentQunatity > 0;
 
   function handleAddToCart() {
     // Implementation for adding item to cart
@@ -40,7 +45,10 @@ function MenuItem({ pizza }) {
               Sold out
             </p>
           )}
-          {!soldOut && (
+
+          {isInCart && <DeleteItem pizzaId={id} />}
+
+          {!soldOut && !isInCart && (
             <Button type="small" onClick={handleAddToCart}>
               Add to cart{" "}
             </Button>
