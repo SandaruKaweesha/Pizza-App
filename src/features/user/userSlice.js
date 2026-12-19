@@ -26,7 +26,7 @@ async function fetchAddress() {
 */
 
 const initialState = {
-  username: "Sandari",
+  username: "",
 };
 
 const userSlice = createSlice({
