@@ -1,20 +1,16 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-
 function SearchOrder() {
-    
-    const [qurey, setQuery] = useState("");
-    // use this for navigating to the order page when we hit the enter key after entering the order number
-    const navigate = useNavigate();
+  const [qurey, setQuery] = useState("");
+  // use this for navigating to the order page when we hit the enter key after entering the order number
+  const navigate = useNavigate();
 
-    function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
-    if(!qurey) return;
+    if (!qurey) return;
     navigate(`/order/${qurey}`);
     setQuery(""); // Clear the input field after navigating
-
-
   }
 
   return (
@@ -24,6 +20,7 @@ function SearchOrder() {
         placeholder="Search order number"
         value={qurey}
         onChange={(e) => setQuery(e.target.value)}
+        className="w-28w focus:ring-opacity-50 transition:all rounded-full bg-yellow-50 px-4 py-2 text-sm duration-300 placeholder:text-stone-500 focus:ring focus:outline-none sm:w-64 sm:focus:w-72"
       />
     </form>
   );
